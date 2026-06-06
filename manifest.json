@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "LockShot Screen Recorder",
+  "version": "1.0.0",
+  "description": "Record one screen or window with audio at 1080p. The capture stays locked onto your selection while you work on other windows.",
+  "permissions": ["tabs"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

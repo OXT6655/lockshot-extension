@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LockShot Recorder</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: radial-gradient(1200px 600px at 50% -10%, #1b1230, #0f0f12 60%);
+        color: #f4f4f5;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .wrap { width: 100%; max-width: 880px; }
+      header { text-align: center; margin-bottom: 28px; }
+      h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
+      header p { color: #a1a1aa; margin: 0; font-size: 14px; }
+      .card {
+        background: #15151a;
+        border: 1px solid #26262e;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 30px 80px -40px rgba(177, 76, 255, 0.5);
+      }
+      .preview {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        background: #0b0b0e;
+        border: 1px solid #26262e;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+      }
+      video { width: 100%; height: 100%; object-fit: contain; background: #0b0b0e; }
+      .badge {
+        position: absolute; left: 12px; top: 12px;
+        display: none; align-items: center; gap: 8px;
+        background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+        padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      }
+      .badge .dot { width: 9px; height: 9px; border-radius: 50%; background: #e94560; animation: pulse 1s infinite; }
+      .src {
+        position: absolute; left: 12px; bottom: 12px; display: none;
+        background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+        padding: 5px 10px; border-radius: 999px; font-size: 11px; color: #c7c7cf; max-width: 60%;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      @keyframes pulse { 50% { opacity: 0.3; } }
+      .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+      .toggle {
+        display: flex; align-items: center; justify-content: space-between;
+        background: #1d1d24; border: 1px solid #2b2b34; border-radius: 12px;
+        padding: 12px 14px; font-size: 13px; cursor: pointer; user-select: none;
+      }
+      .toggle .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #2b2b34; color: #a1a1aa; }
+      .toggle.on .pill { background: rgba(177, 76, 255, 0.2); color: #c89bff; }
+      .actions { display: flex; gap: 12px; }
+      button {
+        flex: 1; border: 0; border-radius: 12px; padding: 14px; font-size: 15px;
+        font-weight: 700; color: #fff; cursor: pointer;
+      }
+      .start { background: linear-gradient(135deg, #e94560, #b14cff); box-shadow: 0 12px 30px -12px rgba(233,69,96,0.7); }
+      .stop { background: #2b2b34; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .hint { text-align: center; font-size: 12px; color: #8a8a94; margin-top: 14px; }
+      .err { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-size: 12px;
+        background: rgba(233,69,96,0.12); border: 1px solid rgba(233,69,96,0.35); color: #ff9aab; text-align: center; }
+      .recordings { margin-top: 32px; }
+      .recordings h2 { font-size: 17px; margin: 0 0 14px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .rec { background: #15151a; border: 1px solid #26262e; border-radius: 12px; overflow: hidden; }
+      .rec video { aspect-ratio: 16/9; }
+      .rec .meta { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
+      .rec .meta .info { font-size: 12px; }
+      .rec .meta .info small { color: #8a8a94; }
+      .rec .meta button { flex: 0; padding: 8px 12px; font-size: 12px; }
+      .dl { background: #2b2b34; }
+      @media (max-width: 640px) { .options, .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>LockShot Recorder</h1>
+        <p>Locked-in 1080p capture with audio. Switch apps freely — recording keeps rolling.</p>
+      </header>
+
+      <div class="card">
+        <div class="preview">
+          <video id="preview" muted playsinline></video>
+          <div class="badge" id="badge"><span class="dot"></span><span id="timer">00:00</span></div>
+          <div class="src" id="src"></div>
+        </div>
+
+        <div class="options">
+          <div class="toggle on" id="sysToggle" data-on="true">🔊 System audio<span class="pill">On</span></div>
+          <div class="toggle" id="micToggle" data-on="false">🎤 Microphone<span class="pill">Off</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="start" id="startBtn">● Start recording</button>
+          <button class="stop" id="stopBtn" disabled>■ Stop</button>
+        </div>
+
+        <p class="hint">Recording happens in this tab. Keep it open — you can work in any other window.</p>
+        <div class="err" id="err"></div>
+      </div>
+
+      <div class="recordings">
+        <h2>Recordings</h2>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+    <script src="recorder.js"></script>
+  </body>
+</html>

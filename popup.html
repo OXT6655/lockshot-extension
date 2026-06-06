@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LockShot</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        width: 280px;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f0f12;
+        color: #f4f4f5;
+        padding: 18px;
+      }
+      h1 { font-size: 15px; margin: 0 0 4px; }
+      p { font-size: 12px; color: #a1a1aa; margin: 0 0 16px; line-height: 1.4; }
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        background: linear-gradient(135deg, #e94560, #b14cff);
+        box-shadow: 0 8px 24px -8px rgba(233, 69, 96, 0.6);
+      }
+      button:active { transform: translateY(1px); }
+    </style>
+  </head>
+  <body>
+    <h1>LockShot Recorder</h1>
+    <p>Opens a dedicated recorder tab. Pick a screen or window — the capture stays locked while you work elsewhere.</p>
+    <button id="open">Open recorder</button>
+    <script src="popup.js"></script>
+  </body>
+</html>
