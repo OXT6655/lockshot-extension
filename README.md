@@ -23,8 +23,6 @@ The extension popup opens a dedicated **recorder tab**. Recording is handled ent
 4. Click **Load unpacked** and select the `lockshot-extension` folder.
 5. Pin the **LockShot Screen Recorder** extension to your toolbar.
 
-> **Note:** An `icon.png` (used at 48×48 and 128×128) is referenced in the manifest. Add one to the folder, or the toolbar will show a default placeholder icon.
-
 ## Usage
 
 1. Click the **LockShot** toolbar icon, then **Open recorder**.
@@ -44,7 +42,8 @@ lockshot-extension/
 ├── popup.html      # Toolbar popup UI
 ├── popup.js        # Opens the recorder tab
 ├── recorder.html   # Recorder UI (preview, controls, recordings list)
-└── recorder.js     # Capture, audio mixing, recording & download logic
+├── recorder.js     # Capture, audio mixing, recording & download logic
+└── icon.png        # Extension icon
 ```
 
 ## Tech stack
